@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#00c6ff;
+    font-family:Arial;
+}
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:300px;
+    text-align:center;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    width:100%;
+    padding:10px;
+}
+#error{
+    color:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Create Account</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="signup()">Signup</button>
+
+<p id="error"></p>
+
+<a href="login.html">Back to Login</a>
+</div>
+
+<script>
+async function signup(){
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    let error = document.getElementById("error");
+
+    if(user === "" || pass === ""){
+        error.innerHTML = "Mee guutuu guuti!";
+        return;
+    }
+
+    let response = await fetch("http://localhost:3000/signup", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: user,
+            password: pass
+        })
+    });
+
+    let data = await response.json();
+
+    if(data.success){
+        alert("Account uumame!");
+        window.location.href = "login.html";
+    }else{
+        error.innerHTML = data.message;
+    }
+}
+</script>
+
+</body>
+</html>
